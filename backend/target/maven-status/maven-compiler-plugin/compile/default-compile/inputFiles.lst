@@ -1,0 +1,6 @@
+/Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/EcommerceBackendApplication.java
+/Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/controller/CategoryController.java
+/Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/dto/CategoryDTO.java
+/Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/entity/Category.java
+/Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/repository/CategoryRepository.java
+/Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/service/CategoryService.java
