@@ -16,6 +16,16 @@ export const productApi = {
     return response.data;
   },
 
+  getMockupProducts: async (page = 0, size = 10, sortBy = 'id', sortDir = 'asc') => {
+    const response = await apiClient.get<PaginatedResponse<Product>>(`/products/mockups?page=${page}&size=${size}&sortBy=${sortBy}&sortDir=${sortDir}`);
+    return response.data;
+  },
+
+  getRegularProducts: async (page = 0, size = 10, sortBy = 'id', sortDir = 'asc') => {
+    const response = await apiClient.get<PaginatedResponse<Product>>(`/products/regular?page=${page}&size=${size}&sortBy=${sortBy}&sortDir=${sortDir}`);
+    return response.data;
+  },
+
   getProductById: async (id: number) => {
     const response = await apiClient.get<Product>(`/products/${id}`);
     return response.data;
@@ -33,6 +43,16 @@ export const productApi = {
 
   getProductsByCategory: async (categoryId: number, page = 0, size = 10, sortBy = 'id', sortDir = 'asc') => {
     const response = await apiClient.get<PaginatedResponse<Product>>(`/products/category/${categoryId}?page=${page}&size=${size}&sortBy=${sortBy}&sortDir=${sortDir}`);
+    return response.data;
+  },
+
+  getMockupsByCategory: async (categoryId: number, page = 0, size = 10, sortBy = 'id', sortDir = 'asc') => {
+    const response = await apiClient.get<PaginatedResponse<Product>>(`/products/category/${categoryId}/mockups?page=${page}&size=${size}&sortBy=${sortBy}&sortDir=${sortDir}`);
+    return response.data;
+  },
+
+  getRegularProductsByCategory: async (categoryId: number, page = 0, size = 10, sortBy = 'id', sortDir = 'asc') => {
+    const response = await apiClient.get<PaginatedResponse<Product>>(`/products/category/${categoryId}/regular?page=${page}&size=${size}&sortBy=${sortBy}&sortDir=${sortDir}`);
     return response.data;
   },
 };

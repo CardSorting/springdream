@@ -18,13 +18,18 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     Page<Product> findByCategoryIdAndIsActiveTrue(Long categoryId, Pageable pageable);
 
     List<Product> findByIsMockupTrueAndIsActiveTrue();
+    Page<Product> findByIsMockupTrueAndIsActiveTrue(Pageable pageable);
 
     List<Product> findByIsMockupFalseAndIsActiveTrue();
+    Page<Product> findByIsMockupFalseAndIsActiveTrue(Pageable pageable);
 
     Optional<Product> findBySlug(String slug);
 
     @Query("SELECT p FROM Product p WHERE p.category.id = :categoryId AND p.isMockup = :isMockup AND p.isActive = true")
     List<Product> findByCategoryAndMockupStatus(@Param("categoryId") Long categoryId, @Param("isMockup") Boolean isMockup);
+
+    @Query("SELECT p FROM Product p WHERE p.category.id = :categoryId AND p.isMockup = :isMockup AND p.isActive = true")
+    Page<Product> findByCategoryAndMockupStatus(@Param("categoryId") Long categoryId, @Param("isMockup") Boolean isMockup, Pageable pageable);
 
     @Query("SELECT p FROM Product p WHERE p.title LIKE %:title% AND p.isActive = true")
     List<Product> findByTitleContainingIgnoreCase(@Param("title") String title);

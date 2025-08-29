@@ -43,15 +43,35 @@ public class ProductController {
 
     @GetMapping("/mockups")
     @Operation(summary = "Get all mockup products")
-    public ResponseEntity<List<ProductDTO>> getMockupProducts() {
-        List<ProductDTO> products = productService.getMockupProducts();
+    public ResponseEntity<Page<ProductDTO>> getMockupProducts(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "asc") String sortDir) {
+        
+        Sort sort = sortDir.equalsIgnoreCase("desc") ? 
+            Sort.by(sortBy).descending() : 
+            Sort.by(sortBy).ascending();
+        
+        Pageable pageable = PageRequest.of(page, size, sort);
+        Page<ProductDTO> products = productService.getMockupProducts(pageable);
         return ResponseEntity.ok(products);
     }
 
     @GetMapping("/regular")
     @Operation(summary = "Get all regular (non-mockup) products")
-    public ResponseEntity<List<ProductDTO>> getRegularProducts() {
-        List<ProductDTO> products = productService.getRegularProducts();
+    public ResponseEntity<Page<ProductDTO>> getRegularProducts(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "asc") String sortDir) {
+        
+        Sort sort = sortDir.equalsIgnoreCase("desc") ? 
+            Sort.by(sortBy).descending() : 
+            Sort.by(sortBy).ascending();
+        
+        Pageable pageable = PageRequest.of(page, size, sort);
+        Page<ProductDTO> products = productService.getRegularProducts(pageable);
         return ResponseEntity.ok(products);
     }
 
@@ -75,15 +95,37 @@ public class ProductController {
 
     @GetMapping("/category/{categoryId}/mockups")
     @Operation(summary = "Get mockup products by category")
-    public ResponseEntity<List<ProductDTO>> getMockupsByCategory(@PathVariable Long categoryId) {
-        List<ProductDTO> products = productService.getProductsByCategoryAndType(categoryId, true);
+    public ResponseEntity<Page<ProductDTO>> getMockupsByCategory(
+            @PathVariable Long categoryId,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "asc") String sortDir) {
+        
+        Sort sort = sortDir.equalsIgnoreCase("desc") ? 
+            Sort.by(sortBy).descending() : 
+            Sort.by(sortBy).ascending();
+        
+        Pageable pageable = PageRequest.of(page, size, sort);
+        Page<ProductDTO> products = productService.getProductsByCategoryAndType(categoryId, true, pageable);
         return ResponseEntity.ok(products);
     }
 
     @GetMapping("/category/{categoryId}/regular")
     @Operation(summary = "Get regular products by category")
-    public ResponseEntity<List<ProductDTO>> getRegularProductsByCategory(@PathVariable Long categoryId) {
-        List<ProductDTO> products = productService.getProductsByCategoryAndType(categoryId, false);
+    public ResponseEntity<Page<ProductDTO>> getRegularProductsByCategory(
+            @PathVariable Long categoryId,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "asc") String sortDir) {
+        
+        Sort sort = sortDir.equalsIgnoreCase("desc") ? 
+            Sort.by(sortBy).descending() : 
+            Sort.by(sortBy).ascending();
+        
+        Pageable pageable = PageRequest.of(page, size, sort);
+        Page<ProductDTO> products = productService.getProductsByCategoryAndType(categoryId, false, pageable);
         return ResponseEntity.ok(products);
     }
 

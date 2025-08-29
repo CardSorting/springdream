@@ -47,6 +47,11 @@ public class ProductService {
                 .collect(Collectors.toList());
     }
 
+    public Page<ProductDTO> getMockupProducts(Pageable pageable) {
+        return productRepository.findByIsMockupTrueAndIsActiveTrue(pageable)
+                .map(this::convertToDTO);
+    }
+
     public List<ProductDTO> getMockupProducts() {
         return productRepository.findByIsMockupTrueAndIsActiveTrue()
                 .stream()
@@ -54,11 +59,21 @@ public class ProductService {
                 .collect(Collectors.toList());
     }
 
+    public Page<ProductDTO> getRegularProducts(Pageable pageable) {
+        return productRepository.findByIsMockupFalseAndIsActiveTrue(pageable)
+                .map(this::convertToDTO);
+    }
+
     public List<ProductDTO> getRegularProducts() {
         return productRepository.findByIsMockupFalseAndIsActiveTrue()
                 .stream()
                 .map(this::convertToDTO)
                 .collect(Collectors.toList());
+    }
+
+    public Page<ProductDTO> getProductsByCategoryAndType(Long categoryId, Boolean isMockup, Pageable pageable) {
+        return productRepository.findByCategoryAndMockupStatus(categoryId, isMockup, pageable)
+                .map(this::convertToDTO);
     }
 
     public List<ProductDTO> getProductsByCategoryAndType(Long categoryId, Boolean isMockup) {

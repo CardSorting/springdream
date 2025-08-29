@@ -9,6 +9,7 @@ export default function ProductGrid() {
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
+  const [selectedProductType, setSelectedProductType] = useState<'all' | 'mockups' | 'regular'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -18,7 +19,7 @@ export default function ProductGrid() {
     totalElements: 0
   });
 
-  const fetchProducts = async (page = 0, categoryId?: number, query?: string) => {
+  const fetchProducts = async (page = 0, categoryId?: number, query?: string, productType: 'all' | 'mockups' | 'regular' = selectedProductType) => {
     setLoading(true);
     setError(null);
     
@@ -26,11 +27,26 @@ export default function ProductGrid() {
       let response: PaginatedResponse<Product>;
       
       if (query && query.trim()) {
+        // Search doesn't filter by type - we'll filter client-side if needed
         response = await productApi.searchProducts(query.trim(), page);
       } else if (categoryId) {
-        response = await productApi.getProductsByCategory(categoryId, page);
+        // Category with type filtering
+        if (productType === 'mockups') {
+          response = await productApi.getMockupsByCategory(categoryId, page);
+        } else if (productType === 'regular') {
+          response = await productApi.getRegularProductsByCategory(categoryId, page);
+        } else {
+          response = await productApi.getProductsByCategory(categoryId, page);
+        }
       } else {
-        response = await productApi.getAllProducts(page);
+        // All products with type filtering
+        if (productType === 'mockups') {
+          response = await productApi.getMockupProducts(page);
+        } else if (productType === 'regular') {
+          response = await productApi.getRegularProducts(page);
+        } else {
+          response = await productApi.getAllProducts(page);
+        }
       }
       
       setProducts(response.content);
@@ -64,21 +80,27 @@ export default function ProductGrid() {
   const handleCategoryChange = (categoryId: number | null) => {
     setSelectedCategory(categoryId);
     setSearchQuery('');
-    fetchProducts(0, categoryId || undefined);
+    fetchProducts(0, categoryId || undefined, undefined, selectedProductType);
+  };
+
+  const handleProductTypeChange = (productType: 'all' | 'mockups' | 'regular') => {
+    setSelectedProductType(productType);
+    setSearchQuery('');
+    fetchProducts(0, selectedCategory || undefined, undefined, productType);
   };
 
   const handleSearch = (query: string) => {
     setSearchQuery(query);
     setSelectedCategory(null);
     if (query.trim()) {
-      fetchProducts(0, undefined, query);
+      fetchProducts(0, undefined, query, selectedProductType);
     } else {
-      fetchProducts(0);
+      fetchProducts(0, undefined, undefined, selectedProductType);
     }
   };
 
   const handlePageChange = (newPage: number) => {
-    fetchProducts(newPage, selectedCategory || undefined, searchQuery || undefined);
+    fetchProducts(newPage, selectedCategory || undefined, searchQuery || undefined, selectedProductType);
   };
 
   if (error) {
@@ -114,30 +136,70 @@ export default function ProductGrid() {
         </div>
 
         {/* Category Filter */}
-        <div className="flex flex-wrap gap-2 mb-6">
-          <button
-            onClick={() => handleCategoryChange(null)}
-            className={`px-4 py-2 rounded-lg ${
-              selectedCategory === null
-                ? 'bg-blue-500 text-white'
-                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-            }`}
-          >
-            All Categories
-          </button>
-          {categories.map((category) => (
+        <div className="mb-6">
+          <h3 className="text-sm font-medium text-gray-700 mb-2">Categories</h3>
+          <div className="flex flex-wrap gap-2">
             <button
-              key={category.id}
-              onClick={() => handleCategoryChange(category.id)}
+              onClick={() => handleCategoryChange(null)}
               className={`px-4 py-2 rounded-lg ${
-                selectedCategory === category.id
+                selectedCategory === null
                   ? 'bg-blue-500 text-white'
                   : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
               }`}
             >
-              {category.name}
+              All Categories
             </button>
-          ))}
+            {categories.map((category) => (
+              <button
+                key={category.id}
+                onClick={() => handleCategoryChange(category.id)}
+                className={`px-4 py-2 rounded-lg ${
+                  selectedCategory === category.id
+                    ? 'bg-blue-500 text-white'
+                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                }`}
+              >
+                {category.name}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Product Type Filter */}
+        <div className="mb-6">
+          <h3 className="text-sm font-medium text-gray-700 mb-2">Product Type</h3>
+          <div className="flex flex-wrap gap-2">
+            <button
+              onClick={() => handleProductTypeChange('all')}
+              className={`px-4 py-2 rounded-lg ${
+                selectedProductType === 'all'
+                  ? 'bg-green-500 text-white'
+                  : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+              }`}
+            >
+              All Products
+            </button>
+            <button
+              onClick={() => handleProductTypeChange('mockups')}
+              className={`px-4 py-2 rounded-lg ${
+                selectedProductType === 'mockups'
+                  ? 'bg-green-500 text-white'
+                  : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+              }`}
+            >
+              Mockups Only
+            </button>
+            <button
+              onClick={() => handleProductTypeChange('regular')}
+              className={`px-4 py-2 rounded-lg ${
+                selectedProductType === 'regular'
+                  ? 'bg-green-500 text-white'
+                  : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+              }`}
+            >
+              Regular Products
+            </button>
+          </div>
         </div>
       </div>
 
