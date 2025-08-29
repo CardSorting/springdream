@@ -1,6 +1,16 @@
+com/springdream/ecommerce/config/SecurityConfig.class
 com/springdream/ecommerce/dto/CategoryDTO.class
-com/springdream/ecommerce/EcommerceBackendApplication.class
+com/springdream/ecommerce/dto/ProductImageDTO.class
 com/springdream/ecommerce/repository/CategoryRepository.class
 com/springdream/ecommerce/entity/Category.class
 com/springdream/ecommerce/controller/CategoryController.class
+com/springdream/ecommerce/dto/ProductDTO.class
+com/springdream/ecommerce/repository/ProductRepository.class
+com/springdream/ecommerce/entity/ProductImage.class
+com/springdream/ecommerce/config/CorsConfig.class
+com/springdream/ecommerce/controller/ProductController.class
+com/springdream/ecommerce/entity/Product.class
+com/springdream/ecommerce/EcommerceBackendApplication.class
+com/springdream/ecommerce/service/ProductService.class
+com/springdream/ecommerce/repository/ProductImageRepository.class
 com/springdream/ecommerce/service/CategoryService.class

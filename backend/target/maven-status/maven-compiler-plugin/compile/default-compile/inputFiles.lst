@@ -1,6 +1,16 @@
 /Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/EcommerceBackendApplication.java
+/Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/config/CorsConfig.java
+/Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/config/SecurityConfig.java
 /Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/controller/CategoryController.java
+/Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/controller/ProductController.java
 /Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/dto/CategoryDTO.java
+/Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/dto/ProductDTO.java
+/Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/dto/ProductImageDTO.java
 /Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/entity/Category.java
+/Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/entity/Product.java
+/Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/entity/ProductImage.java
 /Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/repository/CategoryRepository.java
+/Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/repository/ProductImageRepository.java
+/Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/repository/ProductRepository.java
 /Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/service/CategoryService.java
+/Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/service/ProductService.java

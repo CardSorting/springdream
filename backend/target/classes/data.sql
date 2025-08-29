@@ -31,3 +31,14 @@ INSERT INTO categories (name, description, slug, parent_id, sort_order, is_activ
 ('Bottoms', 'Men''s bottom wear mockups and templates', 'mockups-bottoms', 4, 7, true, NOW(), NOW()),
 ('Swimwear', 'Men''s swimwear mockups and templates', 'mockups-swimwear', 4, 8, true, NOW(), NOW()),
 ('Shoes', 'Men''s shoe mockups and templates', 'mockups-shoes', 4, 9, true, NOW(), NOW());
+
+-- Insert Unisex Garment-Dyed T-shirt mockup product
+INSERT INTO products (title, short_descriptor, brand, description, slug, category_id, price, sku, stock_quantity, sizes, colors, materials, image_url, is_active, is_mockup, created_at, updated_at) VALUES
+('Unisex Garment-Dyed T-shirt', 'Crafted from high-quality, 100% US ring-spun cotton, the Comfort Colors 1717 tee offers a soft, medium-weight feel for lasting comfort. Its relaxed fit and classic crew neck make it a versatile choice for any occasion, from casual to semi-formal.', 'Comfort Colors® 1717', 'The fabric is pre-shrunk to ensure a consistent fit wash after wash. Each shirt is ethically made using US-grown cotton and features a signature sewn-in twill label.', 'unisex-garment-dyed-t-shirt', 13, 19.99, 'CC1717-MOCKUP', 999, 'S – 4XL', 'Available in multiple colors', '100% US ring-spun cotton', 'https://f005.backblazeb2.com/file/printeregg/mockups/t-shirt/Gemini_Generated_Image_23taq23taq23taq2.png', true, true, NOW(), NOW());
+
+-- Insert product images for Unisex Garment-Dyed T-shirt
+INSERT INTO product_images (image_url, alt_text, display_order, is_primary, product_id, created_at, updated_at) VALUES
+('https://f005.backblazeb2.com/file/printeregg/mockups/t-shirt/Gemini_Generated_Image_23taq23taq23taq2.png', 'Unisex Garment-Dyed T-shirt Front View', 1, true, 1, NOW(), NOW()),
+('https://f005.backblazeb2.com/file/printeregg/mockups/t-shirt/Gemini_Generated_Image_np116dnp116dnp11.png', 'Unisex Garment-Dyed T-shirt Side View', 2, false, 1, NOW(), NOW()),
+('https://f005.backblazeb2.com/file/printeregg/mockups/t-shirt/Gemini_Generated_Image_ejx15jejx15jejx1.png', 'Unisex Garment-Dyed T-shirt Back View', 3, false, 1, NOW(), NOW()),
+('https://f005.backblazeb2.com/file/printeregg/mockups/t-shirt/Gemini_Generated_Image_h97y1eh97y1eh97y.png', 'Unisex Garment-Dyed T-shirt Detail View', 4, false, 1, NOW(), NOW());
