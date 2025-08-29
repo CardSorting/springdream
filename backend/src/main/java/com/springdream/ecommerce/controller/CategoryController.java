@@ -21,6 +21,13 @@ public class CategoryController {
     private final CategoryService categoryService;
 
     @GetMapping
+    @Operation(summary = "Get all active categories")
+    public ResponseEntity<List<CategoryDTO>> getAllCategories() {
+        List<CategoryDTO> categories = categoryService.getAllActiveCategories();
+        return ResponseEntity.ok(categories);
+    }
+
+    @GetMapping("/roots")
     @Operation(summary = "Get all root categories")
     public ResponseEntity<List<CategoryDTO>> getAllRootCategories() {
         List<CategoryDTO> categories = categoryService.getAllRootCategories();

@@ -18,6 +18,13 @@ public class CategoryService {
 
     private final CategoryRepository categoryRepository;
 
+    public List<CategoryDTO> getAllActiveCategories() {
+        return categoryRepository.findByIsActiveTrueOrderBySortOrder()
+                .stream()
+                .map(this::convertToDTO)
+                .collect(Collectors.toList());
+    }
+
     public List<CategoryDTO> getAllRootCategories() {
         return categoryRepository.findRootCategoriesOrderBySortOrder()
                 .stream()
