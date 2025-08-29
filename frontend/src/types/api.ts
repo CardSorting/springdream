@@ -36,4 +36,8 @@ export interface PaginatedResponse<T> {
   totalPages: number;
   size: number;
   number: number;
+  first: boolean;
+  last: boolean;
+  numberOfElements: number;
+  empty: boolean;
 }

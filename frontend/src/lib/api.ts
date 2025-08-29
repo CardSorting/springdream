@@ -11,8 +11,8 @@ const apiClient = axios.create({
 });
 
 export const productApi = {
-  getAllProducts: async (page = 0, size = 10) => {
-    const response = await apiClient.get<PaginatedResponse<Product>>(`/products?page=${page}&size=${size}`);
+  getAllProducts: async (page = 0, size = 10, sortBy = 'id', sortDir = 'asc') => {
+    const response = await apiClient.get<PaginatedResponse<Product>>(`/products?page=${page}&size=${size}&sortBy=${sortBy}&sortDir=${sortDir}`);
     return response.data;
   },
 
@@ -26,13 +26,13 @@ export const productApi = {
     return response.data;
   },
 
-  searchProducts: async (query: string, page = 0, size = 10) => {
-    const response = await apiClient.get<PaginatedResponse<Product>>(`/products/search?q=${encodeURIComponent(query)}&page=${page}&size=${size}`);
+  searchProducts: async (query: string, page = 0, size = 10, sortBy = 'id', sortDir = 'asc') => {
+    const response = await apiClient.get<PaginatedResponse<Product>>(`/products/search?title=${encodeURIComponent(query)}&page=${page}&size=${size}&sortBy=${sortBy}&sortDir=${sortDir}`);
     return response.data;
   },
 
-  getProductsByCategory: async (categoryId: number, page = 0, size = 10) => {
-    const response = await apiClient.get<PaginatedResponse<Product>>(`/products/category/${categoryId}?page=${page}&size=${size}`);
+  getProductsByCategory: async (categoryId: number, page = 0, size = 10, sortBy = 'id', sortDir = 'asc') => {
+    const response = await apiClient.get<PaginatedResponse<Product>>(`/products/category/${categoryId}?page=${page}&size=${size}&sortBy=${sortBy}&sortDir=${sortDir}`);
     return response.data;
   },
 };

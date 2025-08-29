@@ -6,6 +6,8 @@ import com.springdream.ecommerce.entity.Product;
 import com.springdream.ecommerce.repository.CategoryRepository;
 import com.springdream.ecommerce.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,11 +23,21 @@ public class ProductService {
     private final ProductRepository productRepository;
     private final CategoryRepository categoryRepository;
 
+    public Page<ProductDTO> getAllProducts(Pageable pageable) {
+        return productRepository.findAll(pageable)
+                .map(this::convertToDTO);
+    }
+
     public List<ProductDTO> getAllProducts() {
         return productRepository.findAll()
                 .stream()
                 .map(this::convertToDTO)
                 .collect(Collectors.toList());
+    }
+
+    public Page<ProductDTO> getProductsByCategory(Long categoryId, Pageable pageable) {
+        return productRepository.findByCategoryIdAndIsActiveTrue(categoryId, pageable)
+                .map(this::convertToDTO);
     }
 
     public List<ProductDTO> getProductsByCategory(Long categoryId) {
@@ -63,6 +75,11 @@ public class ProductService {
 
     public Optional<ProductDTO> getProductBySlug(String slug) {
         return productRepository.findBySlug(slug)
+                .map(this::convertToDTO);
+    }
+
+    public Page<ProductDTO> searchProductsByTitle(String title, Pageable pageable) {
+        return productRepository.findByTitleContainingIgnoreCase(title, pageable)
                 .map(this::convertToDTO);
     }
 
