@@ -22,6 +22,7 @@ com/springdream/ecommerce/entity/Product.class
 com/springdream/ecommerce/controller/AuthController.class
 com/springdream/ecommerce/service/ProductService.class
 com/springdream/ecommerce/entity/User.class
+com/springdream/ecommerce/dto/TokenPair.class
 com/springdream/ecommerce/dto/AuthResponse.class
 com/springdream/ecommerce/repository/ProductImageRepository.class
 com/springdream/ecommerce/service/UserDetailsServiceImpl.class

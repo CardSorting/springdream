@@ -11,6 +11,7 @@
 /Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/dto/ProductDTO.java
 /Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/dto/ProductImageDTO.java
 /Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/dto/RegisterRequest.java
+/Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/dto/TokenPair.java
 /Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/entity/Category.java
 /Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/entity/Product.java
 /Users/bozoegg/Desktop/springdream/backend/src/main/java/com/springdream/ecommerce/entity/ProductImage.java

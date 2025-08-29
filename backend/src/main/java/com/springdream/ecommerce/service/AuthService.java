@@ -3,6 +3,7 @@ package com.springdream.ecommerce.service;
 import com.springdream.ecommerce.dto.AuthResponse;
 import com.springdream.ecommerce.dto.LoginRequest;
 import com.springdream.ecommerce.dto.RegisterRequest;
+import com.springdream.ecommerce.dto.TokenPair;
 import com.springdream.ecommerce.entity.User;
 import com.springdream.ecommerce.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -20,7 +21,7 @@ public class AuthService {
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
 
-    public AuthResponse register(RegisterRequest request) {
+    public TokenPair registerWithTokens(RegisterRequest request) {
         if (userRepository.existsByUsername(request.getUsername())) {
             throw new RuntimeException("Username already exists");
         }
@@ -39,12 +40,13 @@ public class AuthService {
                 .build();
 
         userRepository.save(user);
-        var jwtToken = jwtService.generateToken(user);
+        var accessToken = jwtService.generateToken(user);
+        var refreshToken = jwtService.generateRefreshToken(user);
 
-        return new AuthResponse(jwtToken, user.getUsername(), user.getEmail(), user.getRole().name());
+        return new TokenPair(accessToken, refreshToken);
     }
 
-    public AuthResponse login(LoginRequest request) {
+    public TokenPair loginWithTokens(LoginRequest request) {
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
                         request.getUsername(),
@@ -53,8 +55,45 @@ public class AuthService {
         );
         var user = userRepository.findByUsername(request.getUsername())
                 .orElseThrow(() -> new RuntimeException("User not found"));
-        var jwtToken = jwtService.generateToken(user);
+        var accessToken = jwtService.generateToken(user);
+        var refreshToken = jwtService.generateRefreshToken(user);
 
-        return new AuthResponse(jwtToken, user.getUsername(), user.getEmail(), user.getRole().name());
+        return new TokenPair(accessToken, refreshToken);
+    }
+
+    public AuthResponse register(RegisterRequest request) {
+        TokenPair tokens = registerWithTokens(request);
+        var user = userRepository.findByUsername(request.getUsername())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        return new AuthResponse(tokens.getAccessToken(), user.getUsername(), user.getEmail(), user.getRole().name());
+    }
+
+    public AuthResponse login(LoginRequest request) {
+        TokenPair tokens = loginWithTokens(request);
+        var user = userRepository.findByUsername(request.getUsername())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        return new AuthResponse(tokens.getAccessToken(), user.getUsername(), user.getEmail(), user.getRole().name());
+    }
+
+    public User getUserByUsername(String username) {
+        return userRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+    }
+
+    public String getUsernameFromRefreshToken(String refreshToken) {
+        return jwtService.extractUsername(refreshToken);
+    }
+
+    public TokenPair refreshTokens(String refreshToken) {
+        String username = jwtService.extractUsername(refreshToken);
+        User user = getUserByUsername(username);
+        
+        if (jwtService.isTokenValid(refreshToken, user)) {
+            var accessToken = jwtService.generateToken(user);
+            var newRefreshToken = jwtService.generateRefreshToken(user);
+            return new TokenPair(accessToken, newRefreshToken);
+        } else {
+            throw new RuntimeException("Invalid refresh token");
+        }
     }
 }

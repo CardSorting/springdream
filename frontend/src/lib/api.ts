@@ -9,26 +9,60 @@ const apiClient = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
+  withCredentials: true, // Include cookies in requests
 });
+
+// Store the access token getter function
+let getAccessToken: (() => string | null) | null = null;
+let refreshTokenFn: (() => Promise<void>) | null = null;
+
+export const setAuthTokenHandlers = (
+  tokenGetter: () => string | null,
+  refreshFn: () => Promise<void>
+) => {
+  getAccessToken = tokenGetter;
+  refreshTokenFn = refreshFn;
+};
 
 // Add request interceptor to include JWT token
 apiClient.interceptors.request.use((config) => {
-  const token = localStorage.getItem('auth-token');
+  const token = getAccessToken?.();
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
   return config;
 });
 
-// Add response interceptor to handle authentication errors
+// Add response interceptor to handle authentication errors and token refresh
 apiClient.interceptors.response.use(
   (response) => response,
-  (error) => {
+  async (error) => {
+    const originalRequest = error.config;
+    
+    if (error.response?.status === 401 && !originalRequest._retry) {
+      originalRequest._retry = true;
+      
+      try {
+        if (refreshTokenFn) {
+          await refreshTokenFn();
+          const token = getAccessToken?.();
+          if (token) {
+            originalRequest.headers.Authorization = `Bearer ${token}`;
+            return apiClient(originalRequest);
+          }
+        }
+      } catch (refreshError) {
+        // Refresh failed, redirect to login
+        window.location.href = '/login';
+        return Promise.reject(refreshError);
+      }
+    }
+    
     if (error.response?.status === 401) {
-      localStorage.removeItem('auth-token');
-      localStorage.removeItem('user');
+      // Final 401, redirect to login
       window.location.href = '/login';
     }
+    
     return Promise.reject(error);
   }
 );
@@ -100,6 +134,15 @@ export const authApi = {
 
   login: async (data: LoginRequest): Promise<AuthResponse> => {
     const response = await apiClient.post<AuthResponse>('/auth/login', data);
+    return response.data;
+  },
+
+  logout: async (): Promise<void> => {
+    await apiClient.post('/auth/logout');
+  },
+
+  refresh: async (): Promise<AuthResponse> => {
+    const response = await apiClient.post<AuthResponse>('/auth/refresh');
     return response.data;
   },
 };
